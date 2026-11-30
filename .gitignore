@@ -1,0 +1,40 @@
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.env
+.bolt/
+.cc_code/
+.next/
+.vercel/
+
+# Playwright MCP logs
+.playwright-mcp/
+# Blog drafts (source content, not app code)
+blog-drafts/
+# TS build info
+tsconfig.tsbuildinfo
+
+# Env files and local secrets (keep only the example)
+.env*
+!.env.example
+.dev.vars
+.wrangler/

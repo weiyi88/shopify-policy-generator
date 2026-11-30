@@ -1,0 +1,84 @@
+/* Google Fonts are loaded via <link> in app/layout.tsx, NOT a CSS @import here.
+   A CSS @import is render-blocking — when fonts.googleapis.com is unreachable
+   (e.g. mainland China behind the GFW), the request hangs and the ENTIRE
+   stylesheet (including all Tailwind utilities) fails to apply, so the page
+   renders as unstyled HTML. The <link> approach is non-blocking: if the font
+   request hangs or fails, the page stays fully styled with a sans-serif fallback. */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer utilities {
+  .tab-indicator {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out, fadeOut 0.3s ease-in 2.7s;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translate(-50%, -8px); }
+  to   { opacity: 1; transform: translate(-50%, 0); }
+}
+@keyframes fadeOut {
+  from { opacity: 1; transform: translate(-50%, 0); }
+  to   { opacity: 0; transform: translate(-50%, -8px); }
+}
+
+.policy-content h1 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #191c1e;
+  margin-bottom: 0.5rem;
+  margin-top: 0;
+}
+.policy-content h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #191c1e;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+.policy-content h3 {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #191c1e;
+  margin-top: 1rem;
+  margin-bottom: 0.375rem;
+}
+.policy-content p {
+  color: #45464d;
+  margin-bottom: 0.625rem;
+  line-height: 1.6;
+}
+.policy-content ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+  margin-bottom: 0.625rem;
+  color: #45464d;
+}
+.policy-content li {
+  margin-bottom: 0.375rem;
+  line-height: 1.6;
+}
+.policy-content a {
+  color: #4b41e1;
+  text-decoration: underline;
+}
+.policy-content strong {
+  font-weight: 600;
+  color: #191c1e;
+}
